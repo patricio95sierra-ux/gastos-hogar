@@ -178,6 +178,17 @@ tr:hover:not(.tr):not(.sr) td{background:var(--s2)}
 .itab:hover:not(.active){color:var(--text)}
 .isec{display:none}.isec.active{display:block}
 .hint{font-size:11px;color:var(--t3);margin-bottom:10px}
+
+/* Rediseño */
+.big{background:var(--accent);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.big .l{font-size:12px;opacity:.85}.big .v{font-size:30px;font-weight:600;line-height:1.15}.big .s{font-size:12px;opacity:.85;margin-top:2px}
+.mc.kc{border-left:4px solid var(--c)}
+.cat-pct{font-size:11px;color:var(--t3);margin-left:6px;font-weight:400}
+tr.usd td{color:var(--t3);font-size:12px;border-top:1px dashed var(--bstrong);background:transparent}
+.tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+tr.tr td:first-child{background:var(--s2)}
+tr:hover:not(.tr):not(.sr) td:first-child{background:var(--s2)}
+@media(max-width:768px){.big .v{font-size:26px}.mc.kc .mv{font-size:16px}}
 </style>
 </head>
 <body>
@@ -205,62 +216,52 @@ tr:hover:not(.tr):not(.sr) td{background:var(--s2)}
   <div class="nav-sec">Vistas</div>
   <div class="nav active" onclick="showSec('resumen',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Resumen anual</div>
   <div class="nav" onclick="showSec('mensual',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Por mes</div>
-  <div class="nav" onclick="showSec('super',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Supermercado</div>
-  <div class="nav" onclick="showSec('fijos',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Gastos fijos</div>
+  <div class="nav" onclick="showSec('otros',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Otros gastos</div>
+  <div class="nav" onclick="showSec('anio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9"/><rect x="10.5" y="6" width="3" height="14"/><rect x="16" y="13" width="3" height="7"/></svg>Por año</div>
   <div class="nav-sec">Acciones</div>
   <div class="nav" onclick="openModal('gasto');closeSidebarIfMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Agregar gasto</div>
   <div class="nav" onclick="openModal('categoria');closeSidebarIfMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Nueva categoría</div>
   <div class="nav" onclick="clearState()" style="color:var(--rt);margin-top:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>Borrar datos guardados</div>
-  <div class="dolar-box">
-    <div class="dlabel">Dólar Oficial (ref.)</div>
-    <div id="dolar-list"></div>
-    <div class="dadd" onclick="openModal('dolar')">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      Agregar mes
-    </div>
-  </div>
 </aside>
 
 <main class="main">
 <!-- RESUMEN -->
 <div id="sec-resumen" class="section active">
   <div class="ph"><div><div class="pt" id="title-resumen">Resumen 2026</div><div class="ps">Gastos acumulados del año</div></div><div class="bg"><button class="btn" onclick="exportCSV()">Exportar CSV</button><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div></div>
-  <div class="mg" id="m-resumen"></div>
-  <div class="card"><div class="ct">Evolución mensual de gastos</div><div style="position:relative;height:260px"><canvas id="cLine" role="img" aria-label="Evolución mensual"></canvas></div></div>
-  <div class="g2">
-    <div class="card"><div class="ct">Distribución por categoría</div><div id="leg-donut" class="leg"></div><div style="position:relative;height:220px"><canvas id="cDonut" role="img" aria-label="Distribución categorías"></canvas></div></div>
-    <div class="card"><div class="ct">Gastos fijos vs. variables</div><div style="position:relative;height:260px"><canvas id="cFijVar" role="img" aria-label="Fijos vs variables"></canvas></div></div>
-  </div>
-  <div class="card"><div class="ct">Tabla anual completa</div><p class="hint">Clic en cualquier monto o nombre para editarlo · ✕ para poner en cero</p><div class="tw" id="t-anual"></div></div>
+  <div id="m-resumen"></div>
+  <div class="mg" id="kg-resumen"></div>
+  <div class="card"><div class="ct">Evolución mensual por categoría</div><div id="leg-line" class="leg"></div><div style="position:relative;height:260px"><canvas id="cLine" role="img" aria-label="Evolución mensual"></canvas></div></div>
+  <div class="card"><div class="ct">Tabla anual</div><p class="hint">Clic en cualquier monto o nombre para editarlo · ✕ para poner en cero · el dólar oficial es solo de referencia y no suma al total</p><div class="tw" id="t-anual"></div></div>
 </div>
 
 <!-- MENSUAL -->
 <div id="sec-mensual" class="section">
   <div class="ph"><div><div class="pt" id="title-mensual">Vista mensual 2026</div><div class="ps">Detalle de gastos por mes</div></div><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div>
   <div class="pills" id="pills-mes"></div>
-  <div class="mg" id="m-mensual"></div>
+  <div id="m-mensual"></div>
   <div class="g2">
-    <div class="card"><div class="ct">Distribución del mes</div><div style="position:relative;height:220px"><canvas id="cMesDonut" role="img" aria-label="Distribución del mes"></canvas></div></div>
+    <div class="card"><div class="ct">Distribución del mes</div><div style="position:relative;height:260px"><canvas id="cMesDonut" role="img" aria-label="Distribución del mes"></canvas></div></div>
     <div class="card"><div class="ct">Categorías del mes</div><div id="cats-mes"></div></div>
   </div>
-  <div class="card"><div class="ct">Detalle completo del mes</div><p class="hint">Clic en monto para editar · ✕ para poner en cero ese mes</p><div class="tw" id="t-mensual"></div></div>
 </div>
 
-<!-- SUPERMERCADO -->
-<div id="sec-super" class="section">
-  <div class="ph"><div><div class="pt" id="title-super">Supermercado 2026</div><div class="ps">Desglose por subcategoría y producto</div></div><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div>
-  <div class="mg" id="m-super"></div>
-  <div class="card"><div class="ct">Por subcategoría — evolución mensual</div><div id="leg-super" class="leg"></div><div style="position:relative;height:260px"><canvas id="cSuperBar" role="img" aria-label="Supermercado por subcategoría"></canvas></div></div>
-  <div class="itabs" id="super-tabs"></div>
-  <div id="super-tab-content"></div>
+<!-- OTROS GASTOS -->
+<div id="sec-otros" class="section">
+  <div class="ph"><div><div class="pt" id="title-otros">Otros gastos 2026</div><div class="ps">Salidas, almuerzos, compras, deliverys y más</div></div><div class="bg"><button class="btn" onclick="addOtrosSub()">+ Subcategoría</button><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div></div>
+  <div id="m-otros"></div>
+  <div class="mg" id="kg-otros"></div>
+  <div class="card"><div class="ct">Por subcategoría, mes a mes</div><div id="leg-otros" class="leg"></div><div style="position:relative;height:260px"><canvas id="cOtros" role="img" aria-label="Otros gastos por subcategoría"></canvas></div></div>
+  <div class="card"><div class="ct">Detalle por subcategoría</div><p class="hint">Un total por subcategoría y por mes · clic en monto o nombre para editar · ✕ para poner en cero</p><div class="tw" id="t-otros"></div></div>
 </div>
 
-<!-- FIJOS -->
-<div id="sec-fijos" class="section">
-  <div class="ph"><div><div class="pt" id="title-fijos">Gastos fijos 2026</div><div class="ps">Alquiler, expensas, servicios y empleada</div></div><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div>
-  <div class="mg" id="m-fijos"></div>
-  <div class="card"><div class="ct">Evolución de gastos fijos</div><div style="position:relative;height:240px"><canvas id="cFijos" role="img" aria-label="Gastos fijos mensuales"></canvas></div></div>
-  <div class="card"><div class="ct">Tabla de gastos fijos</div><p class="hint">Clic en monto o nombre para editar · ✕ para poner en cero</p><div class="tw" id="t-fijos"></div></div>
+<!-- POR AÑO -->
+<div id="sec-anio" class="section">
+  <div class="ph"><div><div class="pt" id="title-anio">Comparativa por año</div><div class="ps">Los mismos números del resumen anual, año contra año</div></div></div>
+  <div class="pills" id="an-mode"></div>
+  <div class="mg" id="kg-anio"></div>
+  <div class="card"><div class="ct">Total por categoría, año contra año</div><div id="leg-an" class="leg"></div><div style="position:relative;height:260px"><canvas id="cAn" role="img" aria-label="Categorías por año"></canvas></div></div>
+  <div class="card"><div class="ct">Total mensual, año contra año</div><div id="leg-an2" class="leg"></div><div style="position:relative;height:260px"><canvas id="cAn2" role="img" aria-label="Meses por año"></canvas></div></div>
+  <div class="card"><div class="ct">Comparativa por categoría</div><p class="hint" id="an-hint"></p><div class="tw" id="t-anio"></div></div>
 </div>
 </main>
 </div>
@@ -308,7 +309,8 @@ function makeEmptyYear(){
     subs:{},
     subColors:{},
     prods:{},
-    dolar:{}
+    dolar:{},
+    otros:undefined
   };
 }
 
@@ -424,25 +426,21 @@ function dolar(){ return Y().dolar; }
 // ── UTILS ──────────────────────────────────────────────────────────────────────
 const fmt=v=>v?'$'+Math.round(v).toLocaleString('es-AR'):'-';
 const fmtK=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
-const totCat=id=>(exp()[id]||[]).reduce((a,b)=>a+b,0);
-const totM=m=>cats.reduce((s,c)=>s+(exp()[c.id]?.[m]||0),0);
+// Otros gastos: categoría calculada a partir de sus subcategorías
+const OTROS_DEFAULT=['Salidas','Almuerzos / Cenas','Compras','Deliverys','Débitos automáticos','Extras'];
+const OTROS_PAL=['#7a5af8','#f79009','#ee46bc','#06aed4','#667085','#84cc16','#eb6834','#2a78d6'];
+const OTROS_CAT={id:'otros',name:'Otros gastos',color:'#98a2b3'};
+const YR_COLORS=['#1f4e9c','#1baf7a','#eda100','#7a5af8','#e34948','#eb6834','#06aed4'];
+const allCats=()=>[...cats,OTROS_CAT];
+const valY=(y,id,m)=>{const d=DB[y];if(!d)return 0;if(id==='otros')return Object.values(d.otros||{}).reduce((s,a)=>s+(a[m]||0),0);return d.exp?.[id]?.[m]||0;};
+const val=(id,m)=>valY(YEAR,id,m);
+const totCat=id=>MONTHS.reduce((s,_,m)=>s+val(id,m),0);
+const totM=m=>allCats().reduce((s,c)=>s+val(c.id,m),0);
+const fmtB=v=>'$'+Math.round(v||0).toLocaleString('es-AR');
 const grand=()=>MONTHS.reduce((_,__,m)=>_+totM(m),0);
 const dk=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 const gc=(l,d)=>dk()?d:l;
 const yrS=m=>MONTHS[m]+'-'+(YEAR+'').slice(2);
-
-// Get all month indices that have any supermarket data
-function superMonths(){
-  const s=Y().subs, p=Y().prods;
-  const set=new Set();
-  Object.values(s).forEach(arr=>arr.forEach((v,i)=>{if(v)set.add(i);}));
-  Object.values(p).forEach(list=>list.forEach(pr=>Object.keys(pr.months).forEach(k=>set.add(+k))));
-  // also check exp
-  (exp()['supermercado']||[]).forEach((v,i)=>{if(v)set.add(i);});
-  return Array.from(set).sort((a,b)=>a-b);
-}
-
-function prodTotal(p){ return Object.values(p.months||{}).reduce((a,b)=>a+b,0); }
 
 function kC(k){if(CH[k]){CH[k].destroy();delete CH[k];}}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
@@ -462,25 +460,37 @@ function switchYear(y){
   // find first month with data
   for(let i=0;i<12;i++){if(totM(i)>0){selMonth=i;break;}}
   renderYearPills();
-  renderDolar();
   const a=document.querySelector('.section.active')?.id?.replace('sec-','');
   if(a)renderSec(a);
 }
 
+function ensureYear(y){
+  if(!y.exp)y.exp={};
+  cats.forEach(c=>{if(!y.exp[c.id])y.exp[c.id]=Array(12).fill(0);});
+  if(!y.dolar)y.dolar={};
+  if(!y.otros){y.otros={};OTROS_DEFAULT.forEach(n=>{y.otros[n]=Array(12).fill(0);});}
+  if(!y.otrosColors)y.otrosColors={};
+  Object.keys(y.otros).forEach((n,i)=>{if(!y.otrosColors[n])y.otrosColors[n]=OTROS_PAL[i%OTROS_PAL.length];});
+}
+function newYear(src){
+  const ny=makeEmptyYear();
+  if(src&&src.otros){ny.otros={};Object.keys(src.otros).forEach(n=>{ny.otros[n]=Array(12).fill(0);});ny.otrosColors=Object.assign({},src.otrosColors||{});}
+  ensureYear(ny);
+  return ny;
+}
+function ensureAll(){
+  Object.keys(DB).forEach(k=>ensureYear(DB[k]));
+  if(!DB[2027])DB[2027]=newYear(DB[2026]||DB[Math.max(...Object.keys(DB).map(Number))]);
+  years=Array.from(new Set([...years,...Object.keys(DB).map(Number)])).sort((a,b)=>a-b);
+  if(!DB[YEAR])YEAR=years[0];
+}
 function addYear(){
   const nv=prompt('Agregar nuevo año:',YEAR+1);
   if(!nv)return;
   const y=parseInt(nv);
   if(isNaN(y)||y<2020||y>2100){toast('Año inválido');return;}
   if(years.includes(y)){toast('Ese año ya existe');switchYear(y);return;}
-  // Create new year copying category structure
-  const ny=makeEmptyYear();
-  cats.forEach(c=>{ ny.exp[c.id]=Array(12).fill(0); });
-  // Copy sub names and colors but empty amounts
-  Object.keys(Y().subs).forEach(s=>{ny.subs[s]=Array(12).fill(0);});
-  ny.subColors=Object.assign({},Y().subColors);
-  Object.keys(Y().prods).forEach(s=>{ny.prods[s]=[];});
-  DB[y]=ny;
+  DB[y]=newYear(Y());
   years.push(y);
   years.sort((a,b)=>a-b);
   saveState();
@@ -491,27 +501,6 @@ function addYear(){
 function editYear(){
   // clicking the year in logo just opens addYear
   addYear();
-}
-
-// ── DOLAR ──────────────────────────────────────────────────────────────────────
-function renderDolar(){
-  const d=dolar();
-  const keys=Object.keys(d).map(Number).sort((a,b)=>a-b);
-  document.getElementById('dolar-list').innerHTML=keys.map(m=>`
-    <div class="drow">
-      <span>${MFULL[m].substring(0,3)}-${(YEAR+'').slice(2)}</span>
-      <span class="dval" onclick="editDolar(${m})" title="Clic para editar">$${Math.round(d[m]).toLocaleString('es-AR')}</span>
-    </div>`).join('');
-}
-
-function editDolar(m){
-  const cur=dolar()[m]||'';
-  const nv=prompt('Dólar '+MFULL[m]+' '+YEAR+' (vacío=eliminar):',cur);
-  if(nv===null)return;
-  if(nv.trim()===''){delete dolar()[m];}
-  else{const v=parseFloat(nv.replace(/\./g,'').replace(',','.'));if(!isNaN(v)&&v>0)dolar()[m]=v;}
-  saveState();
-  renderDolar();toast('Dólar actualizado');
 }
 
 // ── NAVIGATION ─────────────────────────────────────────────────────────────────
@@ -536,8 +525,8 @@ function closeSidebarIfMobile(){
 function renderSec(id){
   if(id==='resumen')renderResumen();
   else if(id==='mensual')renderMensual();
-  else if(id==='super')renderSuper();
-  else if(id==='fijos')renderFijos();
+  else if(id==='otros')renderOtros();
+  else if(id==='anio')renderAnio();
 }
 
 // ── INLINE EDIT ────────────────────────────────────────────────────────────────
@@ -607,46 +596,62 @@ function delBtn(label,onClick){
   b.onclick=onClick;td.appendChild(b);return td;
 }
 
+// ── CHART HELPERS ──────────────────────────────────────────────────────────────
+function scalesXY(stacked){
+  const gr=gc('#e1e0d9','#2c2c2a'),tk=gc('#888780','#898781');
+  return{x:{stacked:!!stacked,grid:{color:gr},ticks:{color:tk,font:{size:11}},border:{color:gr}},y:{stacked:!!stacked,beginAtZero:true,suggestedMax:100000,grid:{color:gr},ticks:{color:tk,font:{size:11},callback:v=>fmtK(v)},border:{color:gr}}};
+}
+const ttMoney={callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}};
+const legHTML=arr=>arr.map(a=>`<div class="li"><div class="ls" style="background:${a.color}"></div>${a.name}</div>`).join('');
+const pctPlugin={id:'pctLabels',afterDatasetsDraw(chart){
+  const meta=chart.getDatasetMeta(0),d=chart.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0);
+  if(!t)return;
+  const ctx=chart.ctx;ctx.save();ctx.fillStyle='#fff';ctx.font='600 12px -apple-system,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  meta.data.forEach((a,i)=>{if(d[i]/t<0.04)return;const p=a.tooltipPosition();ctx.fillText((d[i]/t*100).toFixed(0)+'%',p.x,p.y);});
+  ctx.restore();
+}};
+
 // ── RESUMEN ────────────────────────────────────────────────────────────────────
 function renderResumen(){
   document.getElementById('title-resumen').textContent='Resumen '+YEAR;
-  const gt=grand(),act=MONTHS.map((_,m)=>totM(m)).filter(v=>v>0);
-  const avg=act.length?act.reduce((a,b)=>a+b,0)/act.length:0;
-  const top=[...cats].sort((a,b)=>totCat(b.id)-totCat(a.id))[0];
-  document.getElementById('m-resumen').innerHTML=`
-    <div class="mc"><div class="ml">Total ${YEAR}</div><div class="mv">${fmt(gt)}</div><div class="ms">${act.length} meses con datos</div></div>
-    <div class="mc"><div class="ml">Promedio mensual</div><div class="mv">${fmt(Math.round(avg))}</div></div>
-    <div class="mc"><div class="ml">Mayor categoría</div><div class="mv" style="font-size:15px">${top?.name||'-'}</div><div class="ms">${fmt(totCat(top?.id))}</div></div>
-    <div class="mc"><div class="ml">Supermercado total</div><div class="mv">${fmt(totCat('supermercado'))}</div><div class="ms">${gt?((totCat('supermercado')/gt)*100).toFixed(1)+'% del total':''}</div></div>`;
-  const gr=gc('#e1e0d9','#2c2c2a'),tk=gc('#888780','#898781');
+  const ac=allCats(),gt=grand(),act=MONTHS.filter((_,m)=>totM(m)>0).length;
+  document.getElementById('m-resumen').innerHTML=`<div class="big"><div class="l">Total ${YEAR}</div><div class="v">${fmtB(gt)}</div><div class="s">${act?'Promedio mensual '+fmtB(gt/act)+' · '+act+' '+(act===1?'mes':'meses')+' con datos':'Todavía sin datos cargados'}</div></div>`;
+  document.getElementById('kg-resumen').innerHTML=ac.map(c=>{const t=totCat(c.id);return`<div class="mc kc" style="--c:${c.color}"><div class="ml">${c.name}</div><div class="mv">${fmtB(t)}</div><div class="ms">${gt?(t/gt*100).toFixed(1)+'% del total':'-'}</div></div>`;}).join('');
+  document.getElementById('leg-line').innerHTML=legHTML(ac.map(c=>({name:c.name,color:c.color})));
   kC('line');CH['line']=new Chart(document.getElementById('cLine'),{type:'line',
-    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:cats.map(c=>({label:c.name,data:exp()[c.id]||Array(12).fill(0),borderColor:c.color,backgroundColor:c.color+'18',borderWidth:2,pointRadius:3,tension:.3,fill:false}))},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}}},scales:{x:{grid:{color:gr},ticks:{color:tk,font:{size:11}},border:{color:gr}},y:{grid:{color:gr},ticks:{color:tk,font:{size:11},callback:v=>fmtK(v)},border:{color:gr}}}}});
-  kC('donut');const cd=cats.filter(c=>totCat(c.id)>0),tot2=cd.reduce((s,c)=>s+totCat(c.id),0);
-  document.getElementById('leg-donut').innerHTML=cd.map(c=>`<div class="li"><div class="ls" style="background:${c.color}"></div>${c.name}</div>`).join('');
-  CH['donut']=new Chart(document.getElementById('cDonut'),{type:'doughnut',
-    data:{labels:cd.map(c=>c.name),datasets:[{data:cd.map(c=>totCat(c.id)),backgroundColor:cd.map(c=>c.color),borderWidth:2,borderColor:gc('#fff','#1e1e1c')}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fmt(ctx.raw)} (${tot2?(ctx.raw/tot2*100).toFixed(1):0}%)`}}}}});
-  kC('fijvar');const fc2=cats.filter(c=>c.type==='fixed'),vc2=cats.filter(c=>c.type==='variable');
-  CH['fijvar']=new Chart(document.getElementById('cFijVar'),{type:'bar',
-    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:[{label:'Fijos',data:MONTHS.map((_,m)=>fc2.reduce((s,c)=>s+(exp()[c.id]?.[m]||0),0)),backgroundColor:'#2a78d6cc',borderRadius:3,borderSkipped:false},{label:'Variables',data:MONTHS.map((_,m)=>vc2.reduce((s,c)=>s+(exp()[c.id]?.[m]||0),0)),backgroundColor:'#1baf7acc',borderRadius:3,borderSkipped:false}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}}},scales:{x:{stacked:true,grid:{color:gr},ticks:{color:tk,font:{size:10}},border:{color:gr}},y:{stacked:true,grid:{color:gr},ticks:{color:tk,font:{size:10},callback:v=>fmtK(v)},border:{color:gr}}}}});
+    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:ac.map(c=>({label:c.name,data:MONTHS.map((_,m)=>val(c.id,m)),borderColor:c.color,backgroundColor:c.color+'18',borderWidth:2,pointRadius:3,tension:.3,fill:false}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
   const tbl=document.createElement('table');
-  tbl.innerHTML=`<thead><tr><th>Categoría</th><th>Tipo</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
+  tbl.innerHTML=`<thead><tr><th>Categoría</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
   const tb=document.createElement('tbody');
   cats.forEach(c=>{
     const arr=exp()[c.id]||Array(12).fill(0),tot3=arr.reduce((a,b)=>a+b,0);
     const tr=document.createElement('tr');
     tr.appendChild(eNameCell(c.name,v=>{c.name=v;},`<span class="dot" style="background:${c.color}"></span>`));
-    const td1=document.createElement('td');td1.innerHTML=`<span class="badge ${c.type==='fixed'?'dn':'up'}">${c.type==='fixed'?'Fijo':'Variable'}</span>`;tr.appendChild(td1);
     arr.forEach((v,m)=>tr.appendChild(eCell(v,(nv)=>{exp()[c.id][m]=nv;})));
     const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmt(tot3)}</strong>`;tr.appendChild(tt);
     tr.appendChild(delBtn('Poner en cero este año',()=>{if(confirm('¿Poner en cero "'+c.name+'" para '+YEAR+'?')){exp()[c.id]=Array(12).fill(0);saveState();renderResumen();}}));
     tb.appendChild(tr);
   });
-  const mTots=MONTHS.map((_,m)=>totM(m));
-  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td colspan="2">TOTAL</td>${mTots.map(v=>`<td class="r">${fmt(v)}</td>`).join('')}<td class="r">${fmt(grand())}</td><td></td>`;
-  tb.appendChild(trT);tbl.appendChild(tb);
+  // Otros gastos: calculado desde su hoja
+  const trO=document.createElement('tr');
+  trO.innerHTML=`<td><span class="dot" style="background:${OTROS_CAT.color}"></span>${OTROS_CAT.name}</td>${MONTHS.map((_,m)=>`<td class="r"><span style="padding:0 4px">${fmt(val('otros',m))}</span></td>`).join('')}<td class="r"><strong>${fmt(totCat('otros'))}</strong></td><td></td>`;
+  tb.appendChild(trO);
+  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${MONTHS.map((_,m)=>`<td class="r">${fmt(totM(m))}</td>`).join('')}<td class="r">${fmt(gt)}</td><td></td>`;
+  tb.appendChild(trT);
+  // Dólar oficial (referencia, editable)
+  const trD=document.createElement('tr');trD.className='usd';
+  const d0=document.createElement('td');d0.textContent='Dólar oficial (ref.)';trD.appendChild(d0);
+  MONTHS.forEach((_,m)=>{
+    const dv=dolar()[m]||0;
+    const td=document.createElement('td');td.className='r';
+    const sp=document.createElement('span');sp.className='editable';sp.title='Clic para editar';sp.textContent=dv?'$'+Math.round(dv).toLocaleString('es-AR'):'-';
+    sp.onclick=()=>startEdit(td,dv,nv=>{if(nv>0)dolar()[m]=nv;else delete dolar()[m];});
+    td.appendChild(sp);trD.appendChild(td);
+  });
+  trD.appendChild(document.createElement('td'));trD.appendChild(document.createElement('td'));
+  tb.appendChild(trD);
+  tbl.appendChild(tb);
   const c2=document.getElementById('t-anual');c2.innerHTML='';c2.appendChild(tbl);
 }
 
@@ -654,261 +659,109 @@ function renderResumen(){
 function renderMensual(){
   document.getElementById('title-mensual').textContent='Vista mensual '+YEAR;
   document.getElementById('pills-mes').innerHTML=MONTHS.map((_,i)=>`<button class="pill ${i===selMonth?'active':''}" onclick="selMonth=${i};renderMensual()">${yrS(i)}</button>`).join('');
-  const m=selMonth,mT=totM(m),prev=selMonth>0?totM(selMonth-1):0;
-  const diff=prev?((mT-prev)/prev*100).toFixed(1):null;
-  document.getElementById('m-mensual').innerHTML=`
-    <div class="mc"><div class="ml">Total ${MFULL[m]}</div><div class="mv">${fmt(mT)}</div>${diff!==null?`<div class="ms"><span class="badge ${diff>0?'up':'dn'}">${diff>0?'+':''}${diff}%</span> vs anterior</div>`:''}</div>
-    <div class="mc"><div class="ml">Gastos fijos</div><div class="mv">${fmt(cats.filter(c=>c.type==='fixed').reduce((s,c)=>s+(exp()[c.id]?.[m]||0),0))}</div></div>
-    <div class="mc"><div class="ml">Supermercado</div><div class="mv">${fmt(exp()['supermercado']?.[m]||0)}</div></div>
-    <div class="mc"><div class="ml">Dólar oficial</div><div class="mv" style="font-size:16px">${dolar()[m]?'$'+Math.round(dolar()[m]).toLocaleString('es-AR'):'-'}</div><div class="ms">${MFULL[m]} ${YEAR}</div></div>`;
-  kC('mesdnt');const cm=cats.filter(c=>(exp()[c.id]?.[m]||0)>0);
-  CH['mesdnt']=new Chart(document.getElementById('cMesDonut'),{type:'doughnut',
-    data:{labels:cm.map(c=>c.name),datasets:[{data:cm.map(c=>exp()[c.id]?.[m]||0),backgroundColor:cm.map(c=>c.color),borderWidth:2,borderColor:gc('#fff','#1e1e1c')}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fmt(ctx.raw)}`}}}}});
-  document.getElementById('cats-mes').innerHTML=cats.map(c=>{const v=exp()[c.id]?.[m]||0,pct=mT?v/mT*100:0;return`<div class="cat-row"><div class="cc" style="background:${c.color}"></div><div class="ci"><div style="display:flex;justify-content:space-between"><span class="cn">${c.name}</span><span style="font-size:13px;font-weight:500">${v?fmt(v):'-'}</span></div>${v?`<div class="pb"><div class="pf" style="width:${Math.min(pct,100)}%;background:${c.color}"></div></div>`:''}</div></div>`;}).join('');
+  const m=selMonth,mT=totM(m),prev=m>0?totM(m-1):0;
+  const diff=prev&&mT?((mT-prev)/prev*100):null;
+  document.getElementById('m-mensual').innerHTML=`<div class="big"><div class="l">Total ${MFULL[m]} ${YEAR}</div><div class="v">${fmtB(mT)}</div><div class="s">${diff!==null?(diff>0?'+':'')+diff.toFixed(1)+'% vs mes anterior':(mT?'':'Sin datos cargados')}</div></div>`;
+  const ac=allCats(),cm=ac.filter(c=>val(c.id,m)>0);
+  kC('mesdnt');
+  CH['mesdnt']=new Chart(document.getElementById('cMesDonut'),{type:'doughnut',plugins:[pctPlugin],
+    data:{labels:cm.map(c=>c.name),datasets:[{data:cm.map(c=>val(c.id,m)),backgroundColor:cm.map(c=>c.color),borderWidth:2,borderColor:gc('#fff','#1e1e1c')}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'50%',plugins:{legend:{position:'bottom',labels:{color:gc('#52514e','#c3c2b7'),boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fmt(ctx.raw)} (${mT?(ctx.raw/mT*100).toFixed(1):0}%)`}}}}});
+  document.getElementById('cats-mes').innerHTML=ac.slice().sort((a,b)=>val(b.id,m)-val(a.id,m)).map(c=>{const v=val(c.id,m),pct=mT?v/mT*100:0;return`<div class="cat-row"><div class="cc" style="background:${c.color}"></div><div class="ci"><div style="display:flex;justify-content:space-between;gap:8px"><span class="cn">${c.name}</span><span style="font-size:13px;font-weight:500;white-space:nowrap">${v?fmt(v):'-'}${v?`<span class="cat-pct">${pct.toFixed(1)}%</span>`:''}</span></div>${v?`<div class="pb"><div class="pf" style="width:${Math.min(pct,100)}%;background:${c.color}"></div></div>`:''}</div></div>`;}).join('');
+}
+
+// ── OTROS GASTOS ───────────────────────────────────────────────────────────────
+function otrosSubs(){ return Object.keys(Y().otros); }
+function renameOtros(old,nw){
+  nw=(nw||'').trim();
+  if(!nw||nw===old)return;
+  if(Y().otros[nw]){toast('Ya existe esa subcategoría');return;}
+  Object.values(DB).forEach(d=>{
+    if(d.otros&&d.otros[old]){d.otros[nw]=d.otros[old];delete d.otros[old];}
+    if(d.otrosColors&&d.otrosColors[old]){d.otrosColors[nw]=d.otrosColors[old];delete d.otrosColors[old];}
+  });
+}
+function addOtrosSub(){
+  const nv=prompt('Nueva subcategoría de Otros gastos:');
+  if(!nv||!nv.trim())return;
+  const name=nv.trim();
+  if(Y().otros[name]){toast('Ya existe esa subcategoría');return;}
+  const col=OTROS_PAL[otrosSubs().length%OTROS_PAL.length];
+  Object.values(DB).forEach(d=>{if(d.otros&&!d.otros[name]){d.otros[name]=Array(12).fill(0);d.otrosColors[name]=col;}});
+  saveState();renderOtros();toast('Subcategoría creada: '+name);
+}
+function renderOtros(){
+  document.getElementById('title-otros').textContent='Otros gastos '+YEAR;
+  const ot=Y().otros,col=Y().otrosColors,names=Object.keys(ot);
+  const OT=totCat('otros');
+  document.getElementById('m-otros').innerHTML=`<div class="big"><div class="l">Total otros gastos ${YEAR}</div><div class="v">${fmtB(OT)}</div><div class="s">Se suma al resumen anual y a la vista por mes como una categoría más</div></div>`;
+  document.getElementById('kg-otros').innerHTML=names.map(n=>{const t=ot[n].reduce((a,b)=>a+b,0);return`<div class="mc kc" style="--c:${col[n]}"><div class="ml">${n}</div><div class="mv">${fmtB(t)}</div><div class="ms">${OT?(t/OT*100).toFixed(1)+'% de otros':'-'}</div></div>`;}).join('');
+  document.getElementById('leg-otros').innerHTML=legHTML(names.map(n=>({name:n,color:col[n]})));
+  kC('otros');CH['otros']=new Chart(document.getElementById('cOtros'),{type:'bar',
+    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:names.map(n=>({label:n,data:ot[n],backgroundColor:col[n],borderRadius:2}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(true)}});
   const tbl=document.createElement('table');
-  tbl.innerHTML=`<thead><tr><th>Categoría / Subcategoría</th><th class="r">Monto</th><th class="r">%</th><th class="c"></th></tr></thead>`;
+  tbl.innerHTML=`<thead><tr><th>Subcategoría</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
   const tb=document.createElement('tbody');
-  cats.forEach(c=>{
-    const v=exp()[c.id]?.[m]||0,pct=mT?(v/mT*100).toFixed(1):'-';
+  names.forEach(n=>{
+    const arr=ot[n],tot=arr.reduce((a,b)=>a+b,0);
     const tr=document.createElement('tr');
-    const td0=document.createElement('td');td0.innerHTML=`<span class="dot" style="background:${c.color}"></span><strong>${c.name}</strong>`;tr.appendChild(td0);
-    tr.appendChild(eCell(v,(nv)=>{exp()[c.id][m]=nv;}));
-    const p=document.createElement('td');p.className='r';p.textContent=v?pct+'%':'-';tr.appendChild(p);
-    tr.appendChild(delBtn('Poner en cero',()=>{
-      if(c.id==='supermercado'){Object.keys(subs()).forEach(k=>{subs()[k][m]=0;});Object.values(prods()).forEach(list=>list.forEach(pr=>{delete pr.months[m];}));}
-      exp()[c.id][m]=0;saveState();renderMensual();
-    }));
-    tb.appendChild(tr);
-    if(c.id==='supermercado'&&v){
-      Object.entries(subs()).forEach(([s,arr])=>{
-        const sv=arr[m]||0;if(!sv)return;
-        const tr2=document.createElement('tr');tr2.className='subr';
-        const td1=document.createElement('td');td1.innerHTML=`<span class="dot" style="background:${subColors()[s]||'#888'}"></span>${s}`;tr2.appendChild(td1);
-        tr2.appendChild(eCell(sv,(nv)=>{const old=subs()[s][m]||0;subs()[s][m]=nv;exp()['supermercado'][m]=(exp()['supermercado'][m]||0)-old+nv;}));
-        const p2=document.createElement('td');p2.className='r';p2.textContent=v?(sv/v*100).toFixed(1)+'%':'-';tr2.appendChild(p2);
-        tr2.appendChild(delBtn('Poner en cero',()=>{exp()['supermercado'][m]=(exp()['supermercado'][m]||0)-(subs()[s][m]||0);subs()[s][m]=0;saveState();renderMensual();}));
-        tb.appendChild(tr2);
-      });
-    }
-  });
-  const tT=document.createElement('tr');tT.className='tr';tT.innerHTML=`<td>TOTAL</td><td class="r">${fmt(mT)}</td><td class="r">100%</td><td></td>`;
-  tb.appendChild(tT);tbl.appendChild(tb);
-  const c2=document.getElementById('t-mensual');c2.innerHTML='';c2.appendChild(tbl);
-}
-
-// ── SUPERMERCADO ───────────────────────────────────────────────────────────────
-function renderSuper(){
-  document.getElementById('title-super').textContent='Supermercado '+YEAR;
-  const sn=Object.keys(subs()),sMths=superMonths();
-  const tots=sn.map(s=>subs()[s].reduce((a,b)=>a+b,0)),gs=tots.reduce((a,b)=>a+b,0);
-  const top=sn[tots.indexOf(Math.max(...tots))]||'-';
-  document.getElementById('m-super').innerHTML=`
-    <div class="mc"><div class="ml">Total supermercado</div><div class="mv">${fmt(gs)}</div></div>
-    <div class="mc"><div class="ml">Mayor subcategoría</div><div class="mv" style="font-size:15px">${top}</div><div class="ms">${fmt(Math.max(0,...tots))}</div></div>
-    <div class="mc"><div class="ml">Meses con datos</div><div class="mv">${sMths.length}</div><div class="ms">${sMths.map(m=>MFULL[m].substring(0,3)).join(', ')||'-'}</div></div>
-    <div class="mc"><div class="ml">Promedio mensual</div><div class="mv">${sMths.length?fmt(Math.round(gs/sMths.length)):'-'}</div></div>`;
-  const gr=gc('#e1e0d9','#2c2c2a'),tk=gc('#888780','#898781');
-  document.getElementById('leg-super').innerHTML=sn.map(s=>`<div class="li"><div class="ls" style="background:${subColors()[s]||'#888'}"></div>${s}</div>`).join('');
-  kC('sbar');CH['sbar']=new Chart(document.getElementById('cSuperBar'),{type:'bar',
-    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:sn.map(s=>({label:s,data:subs()[s],backgroundColor:(subColors()[s]||'#888')+'cc',borderRadius:3,borderSkipped:false}))},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}}},scales:{x:{stacked:true,grid:{color:gr},ticks:{color:tk,font:{size:11}},border:{color:gr}},y:{stacked:true,grid:{color:gr},ticks:{color:tk,font:{size:11},callback:v=>fmtK(v)},border:{color:gr}}}}});
-
-  // Build dynamic tabs: "Todos" + one per month with data
-  const tabsEl=document.getElementById('super-tabs');
-  tabsEl.innerHTML=`<button class="itab ${selSuperTab==='all'?'active':''}" onclick="selSuperTab='all';renderSuperContent()">Todos los meses</button>`+
-    sMths.map(m=>`<button class="itab ${selSuperTab===m?'active':''}" onclick="selSuperTab=${m};renderSuperContent()">${MFULL[m]} ${YEAR}</button>`).join('');
-
-  renderSuperContent();
-}
-
-function renderSuperContent(){
-  // Update tab active state
-  document.querySelectorAll('#super-tabs .itab').forEach((btn,i)=>{
-    btn.classList.toggle('active', i===0 ? selSuperTab==='all' : superMonths()[i-1]===selSuperTab);
-  });
-  const container=document.getElementById('super-tab-content');
-  container.innerHTML='';
-  if(selSuperTab==='all'){
-    container.appendChild(buildSuperAllTable());
-    container.appendChild(buildSuperProdsTable());
-  } else {
-    container.appendChild(buildSuperMonthCard(selSuperTab));
-  }
-}
-
-function buildSuperAllTable(){
-  const sn=Object.keys(subs()),sMths=superMonths(),gs=sn.map(s=>subs()[s].reduce((a,b)=>a+b,0)).reduce((a,b)=>a+b,0);
-  const wrap=document.createElement('div');wrap.className='card';
-  const ct=document.createElement('div');ct.className='ct';ct.textContent='Subcategorías — totales';wrap.appendChild(ct);
-  const hint=document.createElement('p');hint.className='hint';hint.textContent='Clic en monto para editar';wrap.appendChild(hint);
-  const tw=document.createElement('div');tw.className='tw';
-  const t=document.createElement('table');
-  t.innerHTML=`<thead><tr><th>Subcategoría</th>${sMths.map(m=>`<th class="r">${yrS(m)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
-  const b=document.createElement('tbody');
-  sn.forEach(s=>{
-    const arr=subs()[s],tot=arr.reduce((a,b)=>a+b,0);
-    const tr=document.createElement('tr');
-    const td0=document.createElement('td');td0.innerHTML=`<span class="dot" style="background:${subColors()[s]||'#888'}"></span>${s}`;tr.appendChild(td0);
-    sMths.forEach(m=>tr.appendChild(eCell(arr[m]||0,(nv)=>{const old=arr[m]||0;arr[m]=nv;exp()['supermercado'][m]=(exp()['supermercado'][m]||0)-old+nv;})));
+    tr.appendChild(eNameCell(n,v=>renameOtros(n,v),`<span class="dot" style="background:${col[n]}"></span>`));
+    arr.forEach((v,m)=>tr.appendChild(eCell(v,nv=>{ot[n][m]=nv;})));
     const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmt(tot)}</strong>`;tr.appendChild(tt);
-    tr.appendChild(delBtn('Eliminar subcategoría',()=>{if(confirm('¿Eliminar "'+s+'"?')){MONTHS.forEach((_,m)=>{exp()['supermercado'][m]=(exp()['supermercado'][m]||0)-(subs()[s][m]||0);});delete subs()[s];delete prods()[s];delete subColors()[s];saveState();renderSuper();}}));
-    b.appendChild(tr);
-  });
-  const stRow=document.createElement('tr');stRow.className='tr';stRow.innerHTML=`<td>TOTAL</td>${sMths.map(m=>`<td class="r">${fmt(exp()['supermercado']?.[m]||0)}</td>`).join('')}<td class="r">${fmt(gs)}</td><td></td>`;
-  b.appendChild(stRow);t.appendChild(b);tw.appendChild(t);wrap.appendChild(tw);
-  return wrap;
-}
-
-function buildSuperProdsTable(){
-  const sn=Object.keys(subs()),sMths=superMonths();
-  const wrap=document.createElement('div');wrap.className='card';wrap.style.marginTop='14px';
-  const ct=document.createElement('div');ct.className='ct';ct.textContent='Detalle por producto';wrap.appendChild(ct);
-  const hint=document.createElement('p');hint.className='hint';hint.textContent='Clic en monto o nombre para editar · ✕ para eliminar el producto';wrap.appendChild(hint);
-  const tw=document.createElement('div');tw.className='tw';
-  const t=document.createElement('table');
-  t.innerHTML=`<thead><tr><th>Producto</th><th>Subcategoría</th>${sMths.map(m=>`<th class="r">${yrS(m)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
-  const b=document.createElement('tbody');
-  sn.forEach(s=>{
-    (prods()[s]||[]).forEach((p,pi)=>{
-      const tot2=prodTotal(p);if(!tot2)return;
-      const tr=document.createElement('tr');tr.className='subr';
-      tr.appendChild(eNameCell(p.name,v=>{p.name=v;},''));
-      const td1=document.createElement('td');td1.innerHTML=`<span class="dot" style="background:${subColors()[s]||'#888'}"></span>${s}`;tr.appendChild(td1);
-      sMths.forEach(m=>{
-        const v=p.months[m]||0;
-        tr.appendChild(eCell(v,(nv)=>{
-          const old=p.months[m]||0;
-          if(nv===0)delete p.months[m]; else p.months[m]=nv;
-          subs()[s][m]=(subs()[s][m]||0)-old+nv;
-          exp()['supermercado'][m]=(exp()['supermercado'][m]||0)-old+nv;
-        }));
-      });
-      const tt2=document.createElement('td');tt2.className='r';tt2.innerHTML=`<strong>${fmt(tot2)}</strong>`;tr.appendChild(tt2);
-      tr.appendChild(delBtn('Eliminar producto',()=>{
-        Object.entries(p.months).forEach(([m,v])=>{subs()[s][+m]=(subs()[s][+m]||0)-v;exp()['supermercado'][+m]=(exp()['supermercado'][+m]||0)-v;});
-        prods()[s].splice(pi,1);saveState();renderSuper();
-      }));
-      b.appendChild(tr);
-    });
-  });
-  t.appendChild(b);tw.appendChild(t);wrap.appendChild(tw);
-  return wrap;
-}
-
-function buildSuperMonthCard(mIdx){
-  const sn=Object.keys(subs());
-  const wrap=document.createElement('div');wrap.className='card';
-  const ct=document.createElement('div');ct.className='ct';ct.textContent='Supermercado — '+MFULL[mIdx]+' '+YEAR;wrap.appendChild(ct);
-  const hint=document.createElement('p');hint.className='hint';hint.textContent='Clic en monto o nombre para editar · ✕ para poner en cero';wrap.appendChild(hint);
-  const tw=document.createElement('div');tw.className='tw';
-  const t=document.createElement('table');
-  t.innerHTML=`<thead><tr><th>Subcategoría</th><th>Producto</th><th class="r">Monto</th><th class="c"></th></tr></thead>`;
-  const b=document.createElement('tbody');
-  sn.forEach(s=>{
-    const sv=subs()[s][mIdx]||0;if(!sv)return;
-    const tr=document.createElement('tr');tr.className='sr';
-    tr.innerHTML=`<td colspan="2"><span class="dot" style="background:${subColors()[s]||'#888'}"></span><strong>${s}</strong></td>`;
-    tr.appendChild(eCell(sv,(nv)=>{const old=subs()[s][mIdx];subs()[s][mIdx]=nv;exp()['supermercado'][mIdx]=(exp()['supermercado'][mIdx]||0)-old+nv;}));
-    tr.appendChild(delBtn('Poner en cero',()=>{exp()['supermercado'][mIdx]=(exp()['supermercado'][mIdx]||0)-(subs()[s][mIdx]||0);subs()[s][mIdx]=0;saveState();renderSuper();}));
-    b.appendChild(tr);
-    (prods()[s]||[]).forEach((p,pi)=>{
-      const pv=p.months[mIdx]||0;if(!pv)return;
-      const tr2=document.createElement('tr');tr2.className='subr';
-      const td0=document.createElement('td');td0.textContent='';tr2.appendChild(td0);
-      tr2.appendChild(eNameCell(p.name,v=>{p.name=v;},''));
-      tr2.appendChild(eCell(pv,(nv)=>{const old=p.months[mIdx]||0;if(nv===0)delete p.months[mIdx];else p.months[mIdx]=nv;subs()[s][mIdx]=(subs()[s][mIdx]||0)-old+nv;exp()['supermercado'][mIdx]=(exp()['supermercado'][mIdx]||0)-old+nv;}));
-      tr2.appendChild(delBtn('Poner en cero',()=>{const old=p.months[mIdx]||0;delete p.months[mIdx];subs()[s][mIdx]=(subs()[s][mIdx]||0)-old;exp()['supermercado'][mIdx]=(exp()['supermercado'][mIdx]||0)-old;saveState();renderSuper();}));
-      b.appendChild(tr2);
-    });
-  });
-  const tT=document.createElement('tr');tT.className='tr';tT.innerHTML=`<td colspan="2">TOTAL</td><td class="r">${fmt(exp()['supermercado']?.[mIdx]||0)}</td><td></td>`;
-  b.appendChild(tT);t.appendChild(b);tw.appendChild(t);wrap.appendChild(tw);
-  return wrap;
-}
-
-// ── FIJOS ──────────────────────────────────────────────────────────────────────
-function renderFijos(){
-  document.getElementById('title-fijos').textContent='Gastos fijos '+YEAR;
-  const fc=cats.filter(c=>c.type==='fixed'),ft=fc.reduce((s,c)=>s+totCat(c.id),0);
-  const mFT=MONTHS.map((_,m)=>fc.reduce((s,c)=>s+(exp()[c.id]?.[m]||0),0));
-  const avgF=mFT.filter(v=>v>0).reduce((a,b)=>a+b,0)/(mFT.filter(v=>v>0).length||1);
-  const topF=[...fc].sort((a,b)=>totCat(b.id)-totCat(a.id))[0];
-  document.getElementById('m-fijos').innerHTML=`
-    <div class="mc"><div class="ml">Total fijos ${YEAR}</div><div class="mv">${fmt(ft)}</div></div>
-    <div class="mc"><div class="ml">Promedio mensual</div><div class="mv">${fmt(Math.round(avgF))}</div></div>
-    <div class="mc"><div class="ml">Mayor fijo</div><div class="mv" style="font-size:15px">${topF?.name||'-'}</div><div class="ms">${fmt(totCat(topF?.id))}</div></div>
-    <div class="mc"><div class="ml">% del total</div><div class="mv">${grand()?((ft/grand())*100).toFixed(1)+'%':'-'}</div></div>`;
-  const gr=gc('#e1e0d9','#2c2c2a'),tk=gc('#888780','#898781');
-  kC('fijos');CH['fijos']=new Chart(document.getElementById('cFijos'),{type:'line',
-    data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:fc.map(c=>({label:c.name,data:exp()[c.id]||Array(12).fill(0),borderColor:c.color,backgroundColor:c.color+'18',borderWidth:2,pointRadius:3,tension:.3,fill:false}))},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}}},scales:{x:{grid:{color:gr},ticks:{color:tk,font:{size:11}},border:{color:gr}},y:{grid:{color:gr},ticks:{color:tk,font:{size:11},callback:v=>fmtK(v)},border:{color:gr}}}}});
-  const tbl=document.createElement('table');
-  tbl.innerHTML=`<thead><tr><th>Categoría</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
-  const tb=document.createElement('tbody');
-  fc.forEach(c=>{
-    const arr=exp()[c.id]||Array(12).fill(0),tot=arr.reduce((a,b)=>a+b,0);
-    const tr=document.createElement('tr');
-    tr.appendChild(eNameCell(c.name,v=>{c.name=v;},`<span class="dot" style="background:${c.color}"></span>`));
-    arr.forEach((v,m)=>tr.appendChild(eCell(v,(nv)=>{exp()[c.id][m]=nv;})));
-    const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmt(tot)}</strong>`;tr.appendChild(tt);
-    tr.appendChild(delBtn('Poner en cero',()=>{if(confirm('¿Poner en cero "'+c.name+'" para '+YEAR+'?')){exp()[c.id]=Array(12).fill(0);saveState();renderFijos();}}));
+    tr.appendChild(delBtn('Poner en cero este año',()=>{if(confirm('¿Poner en cero "'+n+'" para '+YEAR+'?')){ot[n]=Array(12).fill(0);saveState();renderOtros();}}));
     tb.appendChild(tr);
   });
-  const tT4=document.createElement('tr');tT4.className='tr';tT4.innerHTML=`<td>TOTAL FIJOS</td>${mFT.map(v=>`<td class="r">${fmt(v)}</td>`).join('')}<td class="r">${fmt(ft)}</td><td></td>`;
-  tb.appendChild(tT4);tbl.appendChild(tb);
-  const c2=document.getElementById('t-fijos');c2.innerHTML='';c2.appendChild(tbl);
+  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${MONTHS.map((_,m)=>`<td class="r">${fmt(val('otros',m))}</td>`).join('')}<td class="r">${fmt(OT)}</td><td></td>`;
+  tb.appendChild(trT);tbl.appendChild(tb);
+  const c2=document.getElementById('t-otros');c2.innerHTML='';c2.appendChild(tbl);
 }
 
-// ── AUTOCOMPLETE ───────────────────────────────────────────────────────────────
-function getAllProductNames(){
-  const names=[];
-  Object.entries(prods()).forEach(([sub,list])=>{
-    list.forEach(p=>{names.push({name:p.name,sub});});
-  });
-  return names;
-}
-
-function buildAutocomplete(inputEl,getList,onSelect){
-  let acIdx=-1;
-  let acList=[];
-  const dropdown=document.createElement('div');
-  dropdown.className='autocomplete-list';
-  dropdown.style.display='none';
-  inputEl.parentNode.style.position='relative';
-  inputEl.parentNode.appendChild(dropdown);
-
-  function render(matches){
-    acList=matches;acIdx=-1;
-    if(!matches.length){dropdown.style.display='none';return;}
-    const q=(inputEl.value||'').toLowerCase();
-    dropdown.innerHTML=matches.slice(0,8).map((item,i)=>{
-      const hl=item.name.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<span class="ac-match">$1</span>');
-      return`<div class="ac-item" data-i="${i}"><span>${hl}</span>${item.sub?`<span class="ac-sub">${item.sub}</span>`:''}</div>`;
-    }).join('');
-    dropdown.style.display='block';
-    dropdown.querySelectorAll('.ac-item').forEach((el,i)=>{
-      el.addEventListener('mousedown',e=>{e.preventDefault();onSelect(acList[i]);dropdown.style.display='none';});
-    });
+// ── POR AÑO ────────────────────────────────────────────────────────────────────
+let anMode='full';
+function loadedMonths(){
+  const ys=[...years].sort((a,b)=>b-a);
+  for(const y of ys){
+    const ms=MONTHS.map((_,m)=>m).filter(m=>allCats().some(c=>valY(y,c.id,m)>0));
+    if(ms.length)return ms;
   }
-
-  inputEl.addEventListener('input',()=>{
-    const q=(inputEl.value||'').toLowerCase().trim();
-    if(!q){dropdown.style.display='none';return;}
-    const matches=getList().filter(item=>item.name.toLowerCase().includes(q));
-    render(matches);
+  return [];
+}
+function renderAnio(){
+  const yrs=[...years].sort((a,b)=>a-b),ac=allCats();
+  const lm=loadedMonths();
+  const canSame=lm.length>0&&lm.length<12;
+  if(anMode==='same'&&!canSame)anMode='full';
+  const months=anMode==='same'?lm:MONTHS.map((_,i)=>i);
+  const rng=lm.length?MONTHS[lm[0]]+(lm.length>1?'-'+MONTHS[lm[lm.length-1]]:''):'';
+  document.getElementById('an-mode').innerHTML=`<button class="pill ${anMode==='full'?'active':''}" onclick="anMode='full';renderAnio()">Año completo</button>`+(canSame?`<button class="pill ${anMode==='same'?'active':''}" onclick="anMode='same';renderAnio()">Mismos meses (${rng})</button>`:'');
+  const ysum=(y,id)=>months.reduce((s,m)=>s+valY(y,id,m),0);
+  const yt=y=>ac.reduce((s,c)=>s+ysum(y,c.id),0);
+  const colr=y=>YR_COLORS[yrs.indexOf(y)%YR_COLORS.length];
+  const dfmt=d=>(d>0?'+':'')+d.toFixed(1)+'%';
+  document.getElementById('kg-anio').innerHTML=yrs.slice().reverse().map(y=>{
+    const t=yt(y),pv=yrs.includes(y-1)?yt(y-1):0,d=pv&&t?(t-pv)/pv*100:null;
+    const sub=!t?'Sin datos todavía':(d!==null?`<span class="badge ${d>0?'up':'dn'}">${dfmt(d)}</span> vs ${y-1}`:'Sin año anterior con datos');
+    return`<div class="mc kc" style="--c:${colr(y)}"><div class="ml">Total ${y}</div><div class="mv">${fmtB(t)}</div><div class="ms">${sub}</div></div>`;
+  }).join('');
+  const lg=yrs.map(y=>({name:String(y),color:colr(y)}));
+  document.getElementById('leg-an').innerHTML=legHTML(lg);
+  document.getElementById('leg-an2').innerHTML=legHTML(lg);
+  document.getElementById('an-hint').textContent=anMode==='same'?'Comparando solo '+rng+' de cada año, para que los años incompletos no distorsionen.':'Año completo. Si el último año todavía no terminó, usá "Mismos meses" para comparar parejo.';
+  kC('an');CH['an']=new Chart(document.getElementById('cAn'),{type:'bar',
+    data:{labels:ac.map(c=>c.name),datasets:yrs.map(y=>({label:String(y),data:ac.map(c=>ysum(y,c.id)),backgroundColor:colr(y),borderRadius:3}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
+  kC('an2');CH['an2']=new Chart(document.getElementById('cAn2'),{type:'line',
+    data:{labels:MONTHS,datasets:yrs.map(y=>({label:String(y),data:MONTHS.map((_,m)=>ac.reduce((s,c)=>s+valY(y,c.id,m),0)),borderColor:colr(y),backgroundColor:colr(y),borderWidth:2,pointRadius:3,tension:.3}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
+  const dy=yrs.filter(y=>yt(y)>0),hasVar=dy.length>=2,A=dy[dy.length-1],B=dy[dy.length-2];
+  let h=`<table><thead><tr><th>Categoría</th>${yrs.map(y=>`<th class="r">${y}</th>`).join('')}${hasVar?`<th class="r">Var. ${A} vs ${B}</th>`:''}</tr></thead><tbody>`;
+  ac.forEach(c=>{
+    const a=hasVar?ysum(A,c.id):0,b=hasVar?ysum(B,c.id):0;
+    h+=`<tr><td><span class="dot" style="background:${c.color}"></span>${c.name}</td>${yrs.map(y=>`<td class="r">${fmt(ysum(y,c.id))}</td>`).join('')}${hasVar?`<td class="r">${b&&a?dfmt((a-b)/b*100):'-'}</td>`:''}</tr>`;
   });
-
-  inputEl.addEventListener('keydown',e=>{
-    const items=dropdown.querySelectorAll('.ac-item');
-    if(e.key==='ArrowDown'){e.preventDefault();acIdx=Math.min(acIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('focused',i===acIdx));}
-    else if(e.key==='ArrowUp'){e.preventDefault();acIdx=Math.max(acIdx-1,0);items.forEach((el,i)=>el.classList.toggle('focused',i===acIdx));}
-    else if(e.key==='Enter'&&acIdx>=0){e.preventDefault();if(acList[acIdx]){onSelect(acList[acIdx]);dropdown.style.display='none';}}
-    else if(e.key==='Escape'){dropdown.style.display='none';}
-  });
-
-  inputEl.addEventListener('blur',()=>setTimeout(()=>{dropdown.style.display='none';},150));
-  return dropdown;
+  h+=`<tr class="tr"><td>TOTAL</td>${yrs.map(y=>`<td class="r">${fmt(yt(y))}</td>`).join('')}${hasVar?`<td class="r">${yt(B)?dfmt((yt(A)-yt(B))/yt(B)*100):'-'}</td>`:''}</tr></tbody></table>`;
+  document.getElementById('t-anio').innerHTML=h;
 }
 
 // ── MODAL ──────────────────────────────────────────────────────────────────────
@@ -917,66 +770,30 @@ function openModal(type){
   const ti=document.getElementById('modal-title'),bo=document.getElementById('modal-body');
   if(type==='gasto'){
     ti.textContent='Agregar gasto';
-    const cO=cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    const inOtros=document.querySelector('.section.active')?.id==='sec-otros';
+    const cO=allCats().map(c=>`<option value="${c.id}" ${inOtros&&c.id==='otros'?'selected':''}>${c.name}</option>`).join('');
     const mO=MONTHS.map((m,i)=>`<option value="${i}" ${i===selMonth?'selected':''}>${MFULL[i]} ${YEAR}</option>`).join('');
     bo.innerHTML=`
       <div class="fr"><label>Categoría</label><select id="f-cat" onchange="onCC()">${cO}</select></div>
-      <div class="fr" id="f-sub-row" style="display:none"><label>Subcategoría</label><select id="f-sub" onchange="onSubChange()"></select></div>
-      <div class="fr" id="f-prod-row" style="display:none"><label>Producto</label><input type="text" id="f-prod" placeholder="Escribí para buscar o ingresá uno nuevo" autocomplete="off"></div>
+      <div class="fr" id="f-sub-row" style="display:none"><label>Subcategoría</label><select id="f-sub"></select></div>
       <div class="fr"><label>Mes</label><select id="f-month">${mO}</select></div>
       <div class="fr"><label>Monto ($)</label><input type="number" id="f-amount" placeholder="0" min="0"></div>`;
     onCC();
-    // Set up autocomplete after DOM is ready
-    setTimeout(()=>{
-      const prodEl=document.getElementById('f-prod');
-      if(prodEl){
-        buildAutocomplete(prodEl,getAllProductNames,(item)=>{
-          prodEl.value=item.name;
-          // Also select sub if it matches
-          const subEl=document.getElementById('f-sub');
-          if(subEl&&item.sub){subEl.value=item.sub;}
-        });
-      }
-    },0);
   }else if(type==='categoria'){
     ti.textContent='Nueva categoría';
-    bo.innerHTML=`<div class="fr"><label>Nombre</label><input type="text" id="f-name" placeholder="Ej: Medicamentos"></div><div class="fr"><label>Tipo</label><select id="f-type"><option value="fixed">Fijo</option><option value="variable">Variable</option></select></div><div class="fr"><label>Color</label><div class="swatches">${PAL.map(c=>`<div class="sw ${c===selColor?'sel':''}" style="background:${c}" onclick="pC('${c}',this)"></div>`).join('')}</div></div>`;
-  }else if(type==='dolar'){
-    ti.textContent='Agregar / actualizar dólar oficial';
-    const mO=MONTHS.map((m,i)=>`<option value="${i}">${MFULL[i]} ${YEAR}${dolar()[i]?' (ya: $'+Math.round(dolar()[i]).toLocaleString('es-AR')+')':''}</option>`).join('');
-    bo.innerHTML=`<div class="fr"><label>Mes</label><select id="f-dmes">${mO}</select></div><div class="fr"><label>Valor ($)</label><input type="number" id="f-dval" placeholder="Ej: 1500" min="0"></div><p style="font-size:12px;color:var(--t3);margin-top:8px">Si el mes ya tiene un valor, se reemplazará. Para eliminar, clic en su valor en el sidebar.</p>`;
+    bo.innerHTML=`<div class="fr"><label>Nombre</label><input type="text" id="f-name" placeholder="Ej: Medicamentos"></div><div class="fr"><label>Color</label><div class="swatches">${PAL.map(c=>`<div class="sw ${c===selColor?'sel':''}" style="background:${c}" onclick="pC('${c}',this)"></div>`).join('')}</div></div>`;
   }
   document.getElementById('modal-ov').classList.add('open');
 }
 
 function onCC(){
   const id=document.getElementById('f-cat')?.value;
-  const hasS=id==='supermercado';
-  const sr=document.getElementById('f-sub-row'),pr=document.getElementById('f-prod-row');
-  if(hasS&&sr){
+  const sr=document.getElementById('f-sub-row');
+  if(!sr)return;
+  if(id==='otros'){
     sr.style.display='';
-    const sn=Object.keys(subs());
-    document.getElementById('f-sub').innerHTML=sn.map(s=>`<option>${s}</option>`).join('');
-    if(pr)pr.style.display='';
-    // Refresh autocomplete to filter by selected sub
-    const prodEl=document.getElementById('f-prod');
-    if(prodEl){
-      buildAutocomplete(prodEl,()=>{
-        const subVal=document.getElementById('f-sub')?.value;
-        if(subVal){return(prods()[subVal]||[]).map(p=>({name:p.name,sub:subVal}));}
-        return getAllProductNames();
-      },(item)=>{
-        prodEl.value=item.name;
-        const subEl=document.getElementById('f-sub');
-        if(subEl&&item.sub)subEl.value=item.sub;
-      });
-    }
-  }else{if(sr)sr.style.display='none';if(pr)pr.style.display='none';}
-}
-
-function onSubChange(){
-  const prodEl=document.getElementById('f-prod');
-  if(prodEl){prodEl.value='';prodEl.dispatchEvent(new Event('input'));}
+    document.getElementById('f-sub').innerHTML=otrosSubs().map(n=>`<option>${n}</option>`).join('');
+  }else{sr.style.display='none';}
 }
 
 function pC(c,el){selColor=c;document.querySelectorAll('.sw').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');}
@@ -988,42 +805,24 @@ function saveModal(){
     const month=parseInt(document.getElementById('f-month').value);
     const amount=parseFloat(document.getElementById('f-amount').value)||0;
     if(!amount){toast('Ingresá un monto');return;}
-    if(!exp()[cId])exp()[cId]=Array(12).fill(0);
-    exp()[cId][month]=(exp()[cId][month]||0)+amount;
-    if(cId==='supermercado'){
-      const se=document.getElementById('f-sub'),pe=document.getElementById('f-prod');
-      if(se&&document.getElementById('f-sub-row').style.display!=='none'){
-        const sub=se.value;
-        if(!subs()[sub])subs()[sub]=Array(12).fill(0);
-        subs()[sub][month]=(subs()[sub][month]||0)+amount;
-        if(pe?.value){
-          const pname=pe.value.trim();
-          if(!prods()[sub])prods()[sub]=[];
-          const ex=prods()[sub].find(p=>p.name.toLowerCase()===pname.toLowerCase());
-          if(ex){ex.months[month]=(ex.months[month]||0)+amount;}
-          else{prods()[sub].push({name:pname,months:{[month]:amount}});}
-        }
-        // If this is a new month for super, update selSuperTab awareness
-        if(selSuperTab!=='all' && selSuperTab!==month){
-          // stay on current tab but tabs will refresh
-        }
-      }
+    if(cId==='otros'){
+      const sub=document.getElementById('f-sub').value;
+      if(!sub){toast('Elegí una subcategoría');return;}
+      if(!Y().otros[sub])Y().otros[sub]=Array(12).fill(0);
+      Y().otros[sub][month]=(Y().otros[sub][month]||0)+amount;
+    }else{
+      if(!exp()[cId])exp()[cId]=Array(12).fill(0);
+      exp()[cId][month]=(exp()[cId][month]||0)+amount;
     }
     toast('Gasto agregado: '+fmt(amount));
   }else if(modalType==='categoria'){
     const name=document.getElementById('f-name').value.trim();
     if(!name){toast('Ingresá un nombre');return;}
     const id=name.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
-    if(cats.find(c=>c.id===id)){toast('Ya existe esa categoría');return;}
-    cats.push({id,name,color:selColor,type:document.getElementById('f-type').value});
-    // Add to all years
+    if(!id||id==='otros'||cats.find(c=>c.id===id)){toast('Ya existe esa categoría');return;}
+    cats.push({id,name,color:selColor,type:'variable'});
     Object.values(DB).forEach(y=>{y.exp[id]=Array(12).fill(0);});
     toast('Categoría creada: '+name);
-  }else if(modalType==='dolar'){
-    const m=parseInt(document.getElementById('f-dmes').value);
-    const v=parseFloat(document.getElementById('f-dval').value)||0;
-    if(!v){toast('Ingresá un valor');return;}
-    dolar()[m]=v;saveState();renderDolar();toast('Dólar '+MFULL[m]+' '+YEAR+': $'+v.toLocaleString('es-AR'));
   }
   closeModal();
   saveState();
@@ -1033,8 +832,10 @@ function saveModal(){
 
 // ── EXPORT ─────────────────────────────────────────────────────────────────────
 function exportCSV(){
-  let csv='Gastos del Hogar '+YEAR+'\nCategoría,Tipo,'+MONTHS.map((_,i)=>yrS(i)).join(',')+',Total\n';
-  cats.forEach(c=>{const arr=exp()[c.id]||Array(12).fill(0);csv+='"'+c.name+'","'+(c.type==='fixed'?'Fijo':'Variable')+'",'+arr.join(',')+','+arr.reduce((a,b)=>a+b,0)+'\n';});
+  let csv='Gastos del Hogar '+YEAR+'\nCategoría,'+MONTHS.map((_,i)=>yrS(i)).join(',')+',Total\n';
+  allCats().forEach(c=>{const arr=MONTHS.map((_,m)=>val(c.id,m));csv+='"'+c.name+'",'+arr.join(',')+','+arr.reduce((a,b)=>a+b,0)+'\n';});
+  csv+='\nOtros gastos - detalle\nSubcategoría,'+MONTHS.map((_,i)=>yrS(i)).join(',')+',Total\n';
+  Object.entries(Y().otros).forEach(([n,arr])=>{csv+='"'+n+'",'+arr.join(',')+','+arr.reduce((a,b)=>a+b,0)+'\n';});
   csv+='\nDólar Oficial\nMes,Valor\n';
   Object.entries(dolar()).sort((a,b)=>a[0]-b[0]).forEach(([m,v])=>{csv+=MFULL[m]+' '+YEAR+','+v+'\n';});
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
@@ -1120,19 +921,19 @@ if('serviceWorker' in navigator){
   const loader = showLoader();
   loadState().then(function(hadSaved){
     loader.remove();
+    ensureAll();
     renderYearPills();
-    renderDolar();
     renderResumen();
+    saveState();
     if(hadSaved){
       showBanner('\u2601\ufe0f Datos sincronizados desde la nube', 'green');
     } else {
       showBanner('\u2728 Primera vez \u2014 datos de ejemplo cargados', 'green');
-      saveState();
     }
   }).catch(function(){
     loader.remove();
+    ensureAll();
     renderYearPills();
-    renderDolar();
     renderResumen();
     showBanner('\u26a0\ufe0f Sin conexi\u00f3n con la nube \u2014 revis\u00e1 tu internet', 'red');
   });
