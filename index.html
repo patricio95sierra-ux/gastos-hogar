@@ -19,9 +19,9 @@
 @media(prefers-color-scheme:dark){:root{--bg:#141413;--surface:#1e1e1c;--s2:#252523;--border:rgba(255,255,255,.08);--bstrong:rgba(255,255,255,.15);--text:#f0efe9;--t2:#c3c2b7;--t3:#898781;--abg:#042c53;--gbg:#173404;--gt:#9fe1cb;--rbg:#501313;--rt:#f7c1c1}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
-.app{display:flex;min-height:100vh}
+.app{display:block;min-height:100vh}
 .sidebar{width:230px;background:var(--surface);border-right:.5px solid var(--border);padding:20px 12px;position:fixed;height:100vh;overflow-y:auto;z-index:10}
-.main{margin-left:230px;flex:1;padding:24px;min-width:0}
+.main{margin:0 auto;max-width:1200px;width:100%;padding:24px;min-width:0}
 .mobile-topbar{display:none;position:fixed;top:0;left:0;right:0;height:52px;background:var(--surface);border-bottom:.5px solid var(--border);z-index:50;align-items:center;padding:0 14px;gap:12px}
 .hamburger{background:none;border:none;cursor:pointer;padding:6px;color:var(--text);display:flex}
 .hamburger svg{width:22px;height:22px}
@@ -31,7 +31,7 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:
   .sidebar.open{display:block}
   /* Layout móvil: main ocupa todo el ancho */
   .app{display:block}
-  .main{margin-left:0 !important;padding:12px;padding-top:calc(60px + env(safe-area-inset-top, 0px));width:100vw;max-width:100vw;overflow-x:hidden;box-sizing:border-box}
+  .main{margin-left:0 !important;padding:12px;padding-top:calc(12px + env(safe-area-inset-top, 0px));width:100vw;max-width:100vw;overflow-x:hidden;box-sizing:border-box}
   /* Cards */
   .card{padding:12px 10px;overflow:hidden;width:100%;box-sizing:border-box}
   .mg{grid-template-columns:repeat(2,1fr)}
@@ -48,7 +48,6 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:
   .mc{overflow:hidden;word-break:break-word}
   /* Sidebar cuando está abierta: por encima del contenido, no desplaza */
   .sidebar{padding-top:calc(52px + env(safe-area-inset-top, 0px));overflow-y:auto;overflow-x:hidden}
-  .mobile-topbar{display:flex !important}
   .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:400}
   .sidebar-overlay.open{display:block}
 }
@@ -180,6 +179,20 @@ tr:hover:not(.tr):not(.sr) td{background:var(--s2)}
 .hint{font-size:11px;color:var(--t3);margin-bottom:10px}
 
 /* Rediseño */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tb-title{font-size:19px;font-weight:600}.tb-sub{font-size:12px;color:var(--t3);margin-top:1px}
+.tb-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.menu-wrap{position:relative}
+.menu-btn{min-height:32px;padding:2px 11px;font-size:16px;line-height:1}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 4px);background:var(--surface);border:.5px solid var(--bstrong);border-radius:var(--r);box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:60;min-width:190px;overflow:hidden}
+.menu.open{display:block}
+.menu div{padding:11px 14px;font-size:13px;cursor:pointer;color:var(--text)}
+.menu div:hover{background:var(--s2)}
+.menu .danger{color:var(--rt)}
+.tabs{display:flex;gap:4px;border-bottom:.5px solid var(--bstrong);margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:11px 15px;font-size:14px;color:var(--t3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-.5px;white-space:nowrap;font-family:inherit;min-height:44px}
+.tab:hover:not(.active){color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .big{background:var(--accent);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
 .big .l{font-size:12px;opacity:.85}.big .v{font-size:30px;font-weight:600;line-height:1.15}.big .s{font-size:12px;opacity:.85;margin-top:2px}
 .mc.kc{border-left:4px solid var(--c)}
@@ -192,39 +205,28 @@ tr:hover:not(.tr):not(.sr) td:first-child{background:var(--s2)}
 </style>
 </head>
 <body>
-<div class="mobile-topbar">
-  <button class="hamburger" onclick="toggleSidebar()" aria-label="Abrir menú">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-  <span class="mobile-title">🏠 Gastos del Hogar</span>
-</div>
-<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 <div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="logo">
-    <span>🏠 Gastos del Hogar</span>
-    <span class="sub">Seguimiento <span class="year-edit" id="year-display" onclick="editYear()" title="Clic para agregar datos de un nuevo año">2026</span></span>
-  </div>
-
-  <!-- Year filter -->
-  <div class="year-bar">
-    <span class="year-bar-label">Año</span>
+<main class="main">
+<div class="topbar">
+  <div class="tb-l"><div class="tb-title">🏠 Gastos del Hogar</div><div class="tb-sub">Seguimiento mensual · <span class="year-edit" id="year-display" onclick="editYear()" title="Clic para agregar un nuevo año">2026</span></div></div>
+  <div class="tb-r">
     <div id="year-pills" style="display:flex;gap:4px;flex-wrap:wrap"></div>
     <button class="yr-add" onclick="addYear()" title="Agregar nuevo año">+</button>
+    <div class="menu-wrap">
+      <button class="btn menu-btn" onclick="toggleMenu(event)" aria-label="Más opciones">⋯</button>
+      <div class="menu" id="menu">
+        <div onclick="openModal('categoria');toggleMenu()">Nueva categoría</div>
+        <div class="danger" onclick="toggleMenu();clearState()">Borrar datos guardados</div>
+      </div>
+    </div>
   </div>
-
-  <div class="nav-sec">Vistas</div>
-  <div class="nav active" onclick="showSec('resumen',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Resumen anual</div>
-  <div class="nav" onclick="showSec('mensual',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Por mes</div>
-  <div class="nav" onclick="showSec('otros',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>Otros gastos</div>
-  <div class="nav" onclick="showSec('anio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9"/><rect x="10.5" y="6" width="3" height="14"/><rect x="16" y="13" width="3" height="7"/></svg>Por año</div>
-  <div class="nav-sec">Acciones</div>
-  <div class="nav" onclick="openModal('gasto');closeSidebarIfMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Agregar gasto</div>
-  <div class="nav" onclick="openModal('categoria');closeSidebarIfMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Nueva categoría</div>
-  <div class="nav" onclick="clearState()" style="color:var(--rt);margin-top:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>Borrar datos guardados</div>
-</aside>
-
-<main class="main">
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab active" data-s="resumen" onclick="showSec('resumen')">Resumen anual</button>
+  <button class="tab" data-s="mensual" onclick="showSec('mensual')">Por mes</button>
+  <button class="tab" data-s="otros" onclick="showSec('otros')">Otros gastos</button>
+  <button class="tab" data-s="anio" onclick="showSec('anio')">Por año</button>
+</div>
 <!-- RESUMEN -->
 <div id="sec-resumen" class="section active">
   <div class="ph"><div><div class="pt" id="title-resumen">Resumen 2026</div><div class="ps">Gastos acumulados del año</div></div><div class="bg"><button class="btn" onclick="exportCSV()">Exportar CSV</button><button class="btn btn-p" onclick="openModal('gasto')">+ Gasto</button></div></div>
@@ -504,24 +506,17 @@ function editYear(){
 }
 
 // ── NAVIGATION ─────────────────────────────────────────────────────────────────
-function showSec(id,el){
+function showSec(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+id).classList.add('active');
-  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
-  if(el)el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.s===id));
   renderSec(id);
-  closeSidebarIfMobile();
 }
-function toggleSidebar(){
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebar-overlay').classList.toggle('open');
+function toggleMenu(e){
+  if(e)e.stopPropagation();
+  document.getElementById('menu').classList.toggle('open');
 }
-function closeSidebarIfMobile(){
-  if(window.innerWidth<=768){
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebar-overlay').classList.remove('open');
-  }
-}
+document.addEventListener('click',()=>{document.getElementById('menu')?.classList.remove('open');});
 function renderSec(id){
   if(id==='resumen')renderResumen();
   else if(id==='mensual')renderMensual();
