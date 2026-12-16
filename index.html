@@ -21,7 +21,7 @@
 body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
 .app{display:block;min-height:100vh}
 .sidebar{width:230px;background:var(--surface);border-right:.5px solid var(--border);padding:20px 12px;position:fixed;height:100vh;overflow-y:auto;z-index:10}
-.main{margin:0 auto;max-width:1200px;width:100%;padding:24px;min-width:0}
+.main{margin:0;max-width:none;width:100%;padding:20px 24px;min-width:0}
 .mobile-topbar{display:none;position:fixed;top:0;left:0;right:0;height:52px;background:var(--surface);border-bottom:.5px solid var(--border);z-index:50;align-items:center;padding:0 14px;gap:12px}
 .hamburger{background:none;border:none;cursor:pointer;padding:6px;color:var(--text);display:flex}
 .hamburger svg{width:22px;height:22px}
@@ -38,9 +38,20 @@ body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:
   .g2{grid-template-columns:1fr}
   /* Tablas con scroll propio */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%}
-  table{min-width:480px}
+  table{min-width:0;font-size:11px}
+  th,td{padding:5px 6px}
+  th{font-size:10px}
+  .pt{font-size:19px}
+  .ps{font-size:12px}
+  .li{font-size:10px}
+  .leg{gap:6px;margin-bottom:6px}
+  .ct{font-size:12px;margin-bottom:8px}
+  .tb-title{font-size:17px}
+  .edit-in{width:84px}
+  .mob-only{display:inline}
+  .tw td:first-child{white-space:normal;max-width:98px;line-height:1.25}
   /* Gráficos: altura reducida y ancho del contenedor */
-  [style*="height:260px"],[style*="height:240px"]{height:200px !important}
+  [style*="height:260px"],[style*="height:240px"]{height:210px !important}
   [style*="height:220px"]{height:180px !important}
   /* Contenedor de gráfico ocupa 100% */
   .card [style*="position:relative"]{width:100% !important;box-sizing:border-box}
@@ -178,6 +189,7 @@ tr:hover:not(.tr):not(.sr) td{background:var(--s2)}
 .isec{display:none}.isec.active{display:block}
 .hint{font-size:11px;color:var(--t3);margin-bottom:10px}
 
+.mob-only{display:none}
 /* Rediseño */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .tb-title{font-size:19px;font-weight:600}.tb-sub{font-size:12px;color:var(--t3);margin-top:1px}
@@ -233,7 +245,7 @@ tr:hover:not(.tr):not(.sr) td:first-child{background:var(--s2)}
   <div id="m-resumen"></div>
   <div class="mg" id="kg-resumen"></div>
   <div class="card"><div class="ct">Evolución mensual por categoría</div><div id="leg-line" class="leg"></div><div style="position:relative;height:260px"><canvas id="cLine" role="img" aria-label="Evolución mensual"></canvas></div></div>
-  <div class="card"><div class="ct">Tabla anual</div><p class="hint">Clic en cualquier monto o nombre para editarlo · ✕ para poner en cero · el dólar oficial es solo de referencia y no suma al total</p><div class="tw" id="t-anual"></div></div>
+  <div class="card"><div class="ct">Tabla anual</div><p class="hint">Clic en cualquier monto o nombre para editarlo · ✕ para poner en cero · el dólar oficial es solo de referencia y no suma al total<span class="mob-only"> · En el celular se muestran solo los meses con datos; para cargar otro mes usá + Gasto.</span></p><div class="tw" id="t-anual"></div></div>
 </div>
 
 <!-- MENSUAL -->
@@ -253,7 +265,7 @@ tr:hover:not(.tr):not(.sr) td:first-child{background:var(--s2)}
   <div id="m-otros"></div>
   <div class="mg" id="kg-otros"></div>
   <div class="card"><div class="ct">Por subcategoría, mes a mes</div><div id="leg-otros" class="leg"></div><div style="position:relative;height:260px"><canvas id="cOtros" role="img" aria-label="Otros gastos por subcategoría"></canvas></div></div>
-  <div class="card"><div class="ct">Detalle por subcategoría</div><p class="hint">Un total por subcategoría y por mes · clic en monto o nombre para editar · ✕ para poner en cero</p><div class="tw" id="t-otros"></div></div>
+  <div class="card"><div class="ct">Detalle por subcategoría</div><p class="hint">Un total por subcategoría y por mes · clic en monto o nombre para editar · ✕ para poner en cero<span class="mob-only"> · En el celular se muestran solo los meses con datos; para cargar otro mes usá + Gasto.</span></p><div class="tw" id="t-otros"></div></div>
 </div>
 
 <!-- POR AÑO -->
@@ -442,7 +454,25 @@ const fmtB=v=>'$'+Math.round(v||0).toLocaleString('es-AR');
 const grand=()=>MONTHS.reduce((_,__,m)=>_+totM(m),0);
 const dk=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 const gc=(l,d)=>dk()?d:l;
-const yrS=m=>MONTHS[m]+'-'+(YEAR+'').slice(2);
+function isMob(){return window.innerWidth<=768;}
+const yrF=m=>MONTHS[m]+'-'+(YEAR+'').slice(2);
+const yrS=m=>isMob()?MONTHS[m]:yrF(m);
+// En el celular las tablas muestran solo los meses con datos
+function visMonths(kind){
+  const all=MONTHS.map((_,i)=>i);
+  if(!isMob())return all;
+  const ms=all.filter(m=>kind==='otros'?val('otros',m)>0:totM(m)>0);
+  return ms.length?ms:[0,1,2];
+}
+// Montos compactos para tablas en el celular
+const fmtT=v=>{
+  if(!isMob())return fmt(v);
+  if(!v)return '-';
+  const a=Math.abs(v);
+  if(a>=1e6)return '$'+(v/1e6).toFixed(2).replace('.',',')+'M';
+  if(a>=1000)return '$'+Math.round(v/1000)+'k';
+  return '$'+Math.round(v);
+};
 
 function kC(k){if(CH[k]){CH[k].destroy();delete CH[k];}}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
@@ -570,7 +600,7 @@ function startNameEdit(td,cur,onSave,prefix){
 function eCell(raw,onSave){
   const td=document.createElement('td');td.className='r';
   const sp=document.createElement('span');
-  sp.className='editable';sp.title='Clic para editar';sp.textContent=fmt(raw);
+  sp.className='editable';sp.title='Clic para editar';sp.textContent=fmtT(raw);
   sp.onclick=()=>startEdit(td,raw,onSave);
   td.appendChild(sp);return td;
 }
@@ -594,7 +624,7 @@ function delBtn(label,onClick){
 // ── CHART HELPERS ──────────────────────────────────────────────────────────────
 function scalesXY(stacked){
   const gr=gc('#e1e0d9','#2c2c2a'),tk=gc('#888780','#898781');
-  return{x:{stacked:!!stacked,grid:{color:gr},ticks:{color:tk,font:{size:11}},border:{color:gr}},y:{stacked:!!stacked,beginAtZero:true,suggestedMax:100000,grid:{color:gr},ticks:{color:tk,font:{size:11},callback:v=>fmtK(v)},border:{color:gr}}};
+  return{x:{stacked:!!stacked,grid:{color:gr},ticks:{color:tk,font:{size:isMob()?9:11},maxRotation:isMob()?0:50,autoSkip:false},border:{color:gr}},y:{stacked:!!stacked,beginAtZero:true,suggestedMax:100000,grid:{color:gr},ticks:{color:tk,font:{size:isMob()?9:11},callback:v=>fmtK(v)},border:{color:gr}}};
 }
 const ttMoney={callbacks:{label:ctx=>`${ctx.dataset.label}: ${fmt(ctx.raw)}`}};
 const legHTML=arr=>arr.map(a=>`<div class="li"><div class="ls" style="background:${a.color}"></div>${a.name}</div>`).join('');
@@ -616,28 +646,29 @@ function renderResumen(){
   kC('line');CH['line']=new Chart(document.getElementById('cLine'),{type:'line',
     data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:ac.map(c=>({label:c.name,data:MONTHS.map((_,m)=>val(c.id,m)),borderColor:c.color,backgroundColor:c.color+'18',borderWidth:2,pointRadius:3,tension:.3,fill:false}))},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
+  const VM=visMonths('res');
   const tbl=document.createElement('table');
-  tbl.innerHTML=`<thead><tr><th>Categoría</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
+  tbl.innerHTML=`<thead><tr><th>Categoría</th>${VM.map(i=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
   const tb=document.createElement('tbody');
   cats.forEach(c=>{
     const arr=exp()[c.id]||Array(12).fill(0),tot3=arr.reduce((a,b)=>a+b,0);
     const tr=document.createElement('tr');
     tr.appendChild(eNameCell(c.name,v=>{c.name=v;},`<span class="dot" style="background:${c.color}"></span>`));
-    arr.forEach((v,m)=>tr.appendChild(eCell(v,(nv)=>{exp()[c.id][m]=nv;})));
-    const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmt(tot3)}</strong>`;tr.appendChild(tt);
+    VM.forEach(m=>tr.appendChild(eCell(arr[m]||0,(nv)=>{exp()[c.id][m]=nv;})));
+    const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmtT(tot3)}</strong>`;tr.appendChild(tt);
     tr.appendChild(delBtn('Poner en cero este año',()=>{if(confirm('¿Poner en cero "'+c.name+'" para '+YEAR+'?')){exp()[c.id]=Array(12).fill(0);saveState();renderResumen();}}));
     tb.appendChild(tr);
   });
   // Otros gastos: calculado desde su hoja
   const trO=document.createElement('tr');
-  trO.innerHTML=`<td><span class="dot" style="background:${OTROS_CAT.color}"></span>${OTROS_CAT.name}</td>${MONTHS.map((_,m)=>`<td class="r"><span style="padding:0 4px">${fmt(val('otros',m))}</span></td>`).join('')}<td class="r"><strong>${fmt(totCat('otros'))}</strong></td><td></td>`;
+  trO.innerHTML=`<td><span class="dot" style="background:${OTROS_CAT.color}"></span>${OTROS_CAT.name}</td>${VM.map(m=>`<td class="r"><span style="padding:0 4px">${fmtT(val('otros',m))}</span></td>`).join('')}<td class="r"><strong>${fmtT(totCat('otros'))}</strong></td><td></td>`;
   tb.appendChild(trO);
-  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${MONTHS.map((_,m)=>`<td class="r">${fmt(totM(m))}</td>`).join('')}<td class="r">${fmt(gt)}</td><td></td>`;
+  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${VM.map(m=>`<td class="r">${fmtT(totM(m))}</td>`).join('')}<td class="r">${fmtT(gt)}</td><td></td>`;
   tb.appendChild(trT);
   // Dólar oficial (referencia, editable)
   const trD=document.createElement('tr');trD.className='usd';
   const d0=document.createElement('td');d0.textContent='Dólar oficial (ref.)';trD.appendChild(d0);
-  MONTHS.forEach((_,m)=>{
+  VM.forEach(m=>{
     const dv=dolar()[m]||0;
     const td=document.createElement('td');td.className='r';
     const sp=document.createElement('span');sp.className='editable';sp.title='Clic para editar';sp.textContent=dv?'$'+Math.round(dv).toLocaleString('es-AR'):'-';
@@ -695,19 +726,20 @@ function renderOtros(){
   kC('otros');CH['otros']=new Chart(document.getElementById('cOtros'),{type:'bar',
     data:{labels:MONTHS.map((_,i)=>yrS(i)),datasets:names.map(n=>({label:n,data:ot[n],backgroundColor:col[n],borderRadius:2}))},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(true)}});
+  const VM=visMonths('otros');
   const tbl=document.createElement('table');
-  tbl.innerHTML=`<thead><tr><th>Subcategoría</th>${MONTHS.map((_,i)=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
+  tbl.innerHTML=`<thead><tr><th>Subcategoría</th>${VM.map(i=>`<th class="r">${yrS(i)}</th>`).join('')}<th class="r">Total</th><th class="c"></th></tr></thead>`;
   const tb=document.createElement('tbody');
   names.forEach(n=>{
     const arr=ot[n],tot=arr.reduce((a,b)=>a+b,0);
     const tr=document.createElement('tr');
     tr.appendChild(eNameCell(n,v=>renameOtros(n,v),`<span class="dot" style="background:${col[n]}"></span>`));
-    arr.forEach((v,m)=>tr.appendChild(eCell(v,nv=>{ot[n][m]=nv;})));
-    const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmt(tot)}</strong>`;tr.appendChild(tt);
+    VM.forEach(m=>tr.appendChild(eCell(arr[m]||0,nv=>{ot[n][m]=nv;})));
+    const tt=document.createElement('td');tt.className='r';tt.innerHTML=`<strong>${fmtT(tot)}</strong>`;tr.appendChild(tt);
     tr.appendChild(delBtn('Poner en cero este año',()=>{if(confirm('¿Poner en cero "'+n+'" para '+YEAR+'?')){ot[n]=Array(12).fill(0);saveState();renderOtros();}}));
     tb.appendChild(tr);
   });
-  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${MONTHS.map((_,m)=>`<td class="r">${fmt(val('otros',m))}</td>`).join('')}<td class="r">${fmt(OT)}</td><td></td>`;
+  const trT=document.createElement('tr');trT.className='tr';trT.innerHTML=`<td>TOTAL</td>${VM.map(m=>`<td class="r">${fmtT(val('otros',m))}</td>`).join('')}<td class="r">${fmtT(OT)}</td><td></td>`;
   tb.appendChild(trT);tbl.appendChild(tb);
   const c2=document.getElementById('t-otros');c2.innerHTML='';c2.appendChild(tbl);
 }
@@ -745,7 +777,7 @@ function renderAnio(){
   document.getElementById('an-hint').textContent=anMode==='same'?'Comparando solo '+rng+' de cada año, para que los años incompletos no distorsionen.':'Año completo. Si el último año todavía no terminó, usá "Mismos meses" para comparar parejo.';
   kC('an');CH['an']=new Chart(document.getElementById('cAn'),{type:'bar',
     data:{labels:ac.map(c=>c.name),datasets:yrs.map(y=>({label:String(y),data:ac.map(c=>ysum(y,c.id)),backgroundColor:colr(y),borderRadius:3}))},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:(()=>{const sc=scalesXY(false);if(isMob()){sc.x.ticks.maxRotation=60;sc.x.ticks.minRotation=60;}return sc;})()}});
   kC('an2');CH['an2']=new Chart(document.getElementById('cAn2'),{type:'line',
     data:{labels:MONTHS,datasets:yrs.map(y=>({label:String(y),data:MONTHS.map((_,m)=>ac.reduce((s,c)=>s+valY(y,c.id,m),0)),borderColor:colr(y),backgroundColor:colr(y),borderWidth:2,pointRadius:3,tension:.3}))},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:ttMoney},scales:scalesXY(false)}});
@@ -753,9 +785,9 @@ function renderAnio(){
   let h=`<table><thead><tr><th>Categoría</th>${yrs.map(y=>`<th class="r">${y}</th>`).join('')}${hasVar?`<th class="r">Var. ${A} vs ${B}</th>`:''}</tr></thead><tbody>`;
   ac.forEach(c=>{
     const a=hasVar?ysum(A,c.id):0,b=hasVar?ysum(B,c.id):0;
-    h+=`<tr><td><span class="dot" style="background:${c.color}"></span>${c.name}</td>${yrs.map(y=>`<td class="r">${fmt(ysum(y,c.id))}</td>`).join('')}${hasVar?`<td class="r">${b&&a?dfmt((a-b)/b*100):'-'}</td>`:''}</tr>`;
+    h+=`<tr><td><span class="dot" style="background:${c.color}"></span>${c.name}</td>${yrs.map(y=>`<td class="r">${fmtT(ysum(y,c.id))}</td>`).join('')}${hasVar?`<td class="r">${b&&a?dfmtT((a-b)/b*100):'-'}</td>`:''}</tr>`;
   });
-  h+=`<tr class="tr"><td>TOTAL</td>${yrs.map(y=>`<td class="r">${fmt(yt(y))}</td>`).join('')}${hasVar?`<td class="r">${yt(B)?dfmt((yt(A)-yt(B))/yt(B)*100):'-'}</td>`:''}</tr></tbody></table>`;
+  h+=`<tr class="tr"><td>TOTAL</td>${yrs.map(y=>`<td class="r">${fmtT(yt(y))}</td>`).join('')}${hasVar?`<td class="r">${yt(B)?dfmtT((yt(A)-yt(B))/yt(B)*100):'-'}</td>`:''}</tr></tbody></table>`;
   document.getElementById('t-anio').innerHTML=h;
 }
 
@@ -827,9 +859,9 @@ function saveModal(){
 
 // ── EXPORT ─────────────────────────────────────────────────────────────────────
 function exportCSV(){
-  let csv='Gastos del Hogar '+YEAR+'\nCategoría,'+MONTHS.map((_,i)=>yrS(i)).join(',')+',Total\n';
+  let csv='Gastos del Hogar '+YEAR+'\nCategoría,'+MONTHS.map((_,i)=>yrF(i)).join(',')+',Total\n';
   allCats().forEach(c=>{const arr=MONTHS.map((_,m)=>val(c.id,m));csv+='"'+c.name+'",'+arr.join(',')+','+arr.reduce((a,b)=>a+b,0)+'\n';});
-  csv+='\nOtros gastos - detalle\nSubcategoría,'+MONTHS.map((_,i)=>yrS(i)).join(',')+',Total\n';
+  csv+='\nOtros gastos - detalle\nSubcategoría,'+MONTHS.map((_,i)=>yrF(i)).join(',')+',Total\n';
   Object.entries(Y().otros).forEach(([n,arr])=>{csv+='"'+n+'",'+arr.join(',')+','+arr.reduce((a,b)=>a+b,0)+'\n';});
   csv+='\nDólar Oficial\nMes,Valor\n';
   Object.entries(dolar()).sort((a,b)=>a[0]-b[0]).forEach(([m,v])=>{csv+=MFULL[m]+' '+YEAR+','+v+'\n';});
@@ -901,6 +933,11 @@ function showLoader(){
   document.body.appendChild(l);
   return l;
 }
+
+let _bp=isMob();
+window.addEventListener('resize',function(){
+  if(isMob()!==_bp){_bp=isMob();const a=document.querySelector('.section.active')?.id?.replace('sec-','');if(a)renderSec(a);}
+});
 
 // ── SERVICE WORKER ─────────────────────────────────────────────────────────────
 if('serviceWorker' in navigator){
